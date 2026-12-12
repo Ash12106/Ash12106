@@ -13,10 +13,6 @@ My field of interest is cybersecurity, network operations, SOC work, and AI rese
 - [Ergo](https://github.com/Ash12106/Ergo) relates to a real-time AI posture risk detection system using RULA and REBA ergonomic assessment. I am a listed inventor on the published patent application.
 - [Portfolio-](https://github.com/Ash12106/Portfolio-) is my portfolio site.
 
-## Open source
-
-- [Sherlock PR #3316](https://github.com/sherlock-project/sherlock/pull/3316): fixed a Hashnode false positive by switching detection from status code to page title message.
-
 ## Certifications
 
 - SAP Certified Backend Developer, ABAP Cloud (C_ABAPD), valid until 20 Nov 2027. [Verify on Credly](https://www.credly.com/badges/54045f77-584f-460a-a446-466fb02aa438)
