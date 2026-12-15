@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="96" viewBox="0 0 300 96" role="img">
+<style>
+@font-face{font-family:'JetBrains Mono';font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAAPgAA8AAAAAB/wAAAOHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiQbHhxaBmA/U1RBVF4AXBEICoQcgzkLGAABNgIkAywEIAWEPgcgG3oGyJ6FsXuixJpJ5Myvzu5ax8P3dv3/2qd7pu70eaBCyP2IbyD6kVg5hFicv19rb3cxCeXU7a+cS2UuJKwyhE5olErItFaRYP38LwMYOKcuyge0V9iB3sbXTBo/ijrtQDeIplul/oSn+UnK3JpIJYMeBxELUu6hsMYQP+0s0AkQQksICklsXhmEBVu8NFWCGyW0QYc9WQDOPO9otJ3DE2JTneTBHW0CQ34cfRw1hRt3Z6lgB9WUhHBDmXbE9bLSlWkbsGpx7GGI+SDRAu3wIVYuBPCqFebFv/+/R/FvTBoGu+/LD0lj0icY5lIIHRJ6ITAKftphwy2GI05GU6yr0DSAAo4UZVxP7AHxOgr2pxdbMFZ3AwiQUDjbQ0+7sBzookPStEIKY2Ri3kbG6Fe0n/W0+9ztHncV8LwQbbqCDPoAFW7EM+gH9AIghCS1CSHE4zs1+3bp36o69+mUIzeq6Kwqs9zIZWf7r/wg4oIP81Vznhuct0Quq6junv7ilqs+jLjgg+rK9zj//QH9nvzhVe+/TyeqyVe9OTS/997O05JNQOHvnL4sTXlr3rb9bktVReWHJr4ymvq+VBUXvHMkpaOufDku4GkvOf/FI+qPqbfUl973tPnE5StruG/VB88633sPmhVD5yF7iDj7/h2fOALbO/g8eo3Nu8TzOXcTtNkXBH2f8wtB2Vqwz2ja4608k9uP9UW+624fqpj9/pDb9OvBbhafnJMm2H5f2ONeEPazoVz/7sm6fO+5WvcTtx153zeHPdt4YegRX78edbvGNEbYhv8OVERMbd0YOv+nTp8f9HVAefnwDWxOzefXHPYGwMe4QlPVNS1twGaQJhYtPSWQppaPDxs6fe/z7N86iuIn+PSdR+9M63/y1s9/zfj/vfLG4l80JRD8Zk/5VIf477o+AmI5bdMQcARuFJXBLtMt4HuBHM861o+mAJsVErIrFaJs4UV/vtwwyB836eINbmG2V25pkj63YYAUp2kCgVTQSR9uqYs3uF11Uv1T3dyhtjCDzMVtIVMjlCrGyMDQVgJjK2ANGZnbSFuYW1ArYAzsTCFrFYy1jZGFOR4DDQM9vd3NK/J4ZsNAcUoIcIY3N50H1gYtLJ2sV9TPatddNE+JQKaLmemctSbGGJQ12W9na8glaxs8Mp7vt7W04aClNTCyNbRD0qAszGgDetWuG5AjQLf2DEAAAAA=) format('woff2')}@font-face{font-family:'JetBrains Mono';font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAPMAA8AAAAAB8wAAANyAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiQbHhxaBmA/U1RBVEwAXBEICoQYgy8LGAABNgIkAywEIAWEJgcgG0YGyJ6FsXuixJqR1akzf+Rbx8NXXf2fm1VT0V35KH2DSwArD2L/Be8Gf7/W3u6h2tTPNInbmv8Dr1oZUrvpWKuERv6XAdRk/sip3H4v0LvWeLHGpXbv60aPzqV7bEAjH12Q80Ca6YCmo4JPcI7zu71xXSnSI+ljbX2cnDPTzy4W6AUIoSkEkSBOr42yAdu0JVGAKSX0AIFexAd3f+fEw5AIC4g9d4/vwAw9BIrWOPGUPg9T5vFyAA2ykoS4RZn2T61a6fq0L7DD/jiYOdaBRBOM4S9uvwHAfbYjFp3d71F0xqxxsHu//JA0JX2CccaF0JAwCI5J8HOOoRGG487s8lhfoTQMDlGlVtK+IP2BQkjRDyBAQoFBdAKDjNkG9NGQVLaTQGBwxB7ckYGFD7zoefe6y93uLOB5IXroCzIYAtS4Dc9gGDAIgBCS1EMkXDjfqxrae0Sj7j2kV45c1NFbnbLcksve9rr+g4jLPsw3rH58dN47cllHfde01r1veDfisneuf4tL3z5M9rLNxfffp9dzIN/w6sj83nsHkN/SF7pT3ifvu9/M3vVUlO+d2aHJSnWxF665KZ1wfXtctm5qc2nr/ie/dzv5oe4o6pPHo+3If3P3I5XOx2FHKPnA8E8sisvvuOiTu+Pwk3+7GsrNiyx8W7jt0LL1bdE+LppbjrE5D13/tt5bNRPaTE6v2c8fu89ferbqhAvmt5xfWE0Nch144qNrXeL0T/+jp40dPXG6zCePN+5z1Yc3Ptx8bOQtV327z3ew05S74/BTfiM2ZztcnXlsmG1z52xdVHF+2ZTnx49/fgq9LU0xgUo9IB8chx1BmlMMKI9gSEvKmNuy4pC+q/5vFMVP8Ok7j9zhjv/krX+u6n6vvL3oFCoJBD82VT4n4F0nrhBQzWlftQRQSEifADJuJ4FPBHK86GQjlQCnFRKy6xWibKLVVxcbRvllk4ZWtrDEE1uaosO2GCHEVCbZUwW9DGErDa1sX73Uv1E/M9idRNAlikK6eIy+MgKDQkNiCIiPqosh0iRJRJJLPhLeQAlBpWFIRDvM9MxMTMrkTsR2grtr5xHj43nRT/Pbj/pJZLfUU8o7zIwtvaOwAMQCH3wkQyVhEfqQHV5DCE2i0rc6QUMQmcbNwIDCQGhDPXp9EoGhLGs4sXBKB+Z6ZgYCAAAA) format('woff2')}
+text{font-family:'JetBrains Mono',monospace;fill:#FBF3EC}
+.sub{fill:#A98F8B}
+.accent{fill:#E1141A}
+.pop,.fade,.flip,.drop{animation-duration:12s;animation-timing-function:ease;animation-iteration-count:infinite;animation-fill-mode:both}
+.pop{transform-box:fill-box;transform-origin:center;animation-name:pop}
+.fade{animation-name:fade}
+.flip{transform-box:fill-box;transform-origin:center;animation-name:flip}
+.drop{animation-name:drop}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}4%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}86%,100%{opacity:0;transform:scale(.2)}}
+@keyframes fade{0%{opacity:0;transform:translateY(8px)}5%{opacity:1;transform:translateY(0)}80%{opacity:1}86%,100%{opacity:0}}
+@keyframes flip{0%{opacity:0;transform:rotateX(90deg)}5%{opacity:1;transform:rotateX(0)}80%{opacity:1;transform:rotateX(0)}86%,100%{opacity:0;transform:rotateX(90deg)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-26px)}5%{opacity:1;transform:translateY(0)}80%{opacity:1;transform:translateY(0)}86%,100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1" y="1" width="298" height="94" rx="18" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+<g class="flip">
+<g transform="translate(58 28)" fill="none" stroke="#E1141A" stroke-width="2.4">
+<rect x="1" y="1" width="38" height="38" rx="7"/>
+<text x="20" y="27.2" font-size="20.8" font-weight="700" text-anchor="middle" fill="#E1141A" stroke="none">in</text></g>
+<text x="118" y="58" font-size="23" font-weight="700">LinkedIn</text></g>
+</svg>

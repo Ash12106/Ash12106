@@ -1,16 +1,22 @@
-# Aashish A. Shirahatti
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Aashish A. Shirahatti, AI &amp; ML student · Cybersecurity, SOC and AI research, Mysuru, India" src="profile/cards/header-light.svg" width="100%"></picture>
 
-B.E. AI & ML at VVCE, Mysuru. Class of 2028. Software Engineering Intern at Aesthetica.
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About, shown as a git log" src="profile/cards/about-light.svg" width="100%"></picture>
 
-My field of interest is cybersecurity, network operations, SOC work, and AI research. I am looking for research scientist roles, and internships in cybersecurity, network operations, and SOC.
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Stack: Python, TypeScript, JavaScript, React, Next.js, FastAPI, Node.js, MongoDB, PostgreSQL, Docker, Linux, Git, GitHub Actions, Jenkins, Grafana, Prometheus" src="profile/cards/stack-light.svg" width="100%"></picture>
 
-## Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats" src="profile/cards/stats-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Languages by share of public code" src="profile/cards/languages-light.svg" width="49%"></picture>
 
-- [Render-desk](https://github.com/Ash12106/Render-desk) is a support operations app with a full CI/CD setup behind it: Jenkins, GitHub Actions, Azure Pipelines, Docker Hub, SonarQube, Grafana and Prometheus. Live at [render-desk.onrender.com](https://render-desk.onrender.com/).
-- [Ahoya](https://github.com/Ash12106/ahoya-v1) is a community platform rebuild in Next.js, FastAPI and MongoDB, with Google login and Cloudflare R2. The test suite has 174 tests passing. Deployment is in progress.
-- [FN_Website](https://github.com/Ash12106/FN_Website) is the ForgeNexus club website, built while I was president of the club. Live at [fn-website-eta.vercel.app](https://fn-website-eta.vercel.app/).
-- [ThermoAudit](https://github.com/Ash12106/ThermoAudit) came out of THERMOSPARK 2026, where our team took 1st place. It uses smartphone sensors for a structural health diagnostic tool.
-- [Portfolio-](https://github.com/Ash12106/Portfolio-) is my portfolio site.
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="Contribution graph and streaks" src="profile/cards/streak-light.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg"><img alt="Projects" src="profile/cards/projects-heading-light.svg" width="100%"></picture>
+
+<a href="https://github.com/Ash12106/Render-desk"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="Render-desk: Support operations app with a full CI/CD setup behind it." src="profile/cards/project-1-light.svg" width="49%"></picture></a> <a href="https://github.com/Ash12106/ahoya-v1"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img alt="Ahoya: Community platform rebuild in Next.js, FastAPI and MongoDB." src="profile/cards/project-2-light.svg" width="49%"></picture></a>
+
+<a href="https://github.com/Ash12106/ThermoAudit"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img alt="ThermoAudit: Smartphone-sensor structural health diagnostic tool." src="profile/cards/project-3-light.svg" width="49%"></picture></a> <a href="https://github.com/Ash12106/FN_Website"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img alt="FN_Website: ForgeNexus club website, built while president of the club." src="profile/cards/project-4-light.svg" width="49%"></picture></a>
+
+<a href="https://instagram.com/aashish_shirahatti"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="Instagram" src="profile/cards/link-1-light.svg" width="23%"></picture></a> <a href="https://github.com/Ash12106"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="GitHub" src="profile/cards/link-2-light.svg" width="23%"></picture></a> <a href="https://linkedin.com/in/aashish-a-shirahatti"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img alt="LinkedIn" src="profile/cards/link-3-light.svg" width="23%"></picture></a> <a href="mailto:aashishshirahatti76@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img alt="Email" src="profile/cards/link-4-light.svg" width="23%"></picture></a>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img alt="git push origin main. Everything up-to-date" src="profile/cards/footer-light.svg" width="100%"></picture>
 
 ## Certifications
 
@@ -20,9 +26,3 @@ My field of interest is cybersecurity, network operations, SOC work, and AI rese
 ## Highlights
 
 President, ForgeNexus club. Two years in NCC, led 25 junior cadets at CATC in May 2025, selected for Cyber Defender Training Camp II at VIT Chennai. Make4Mysore 2024, 2nd Runner-Up with Team HackTitans. TECH SPARK 2025, 1st Place at the State Level Mini Project Expo. Listed inventor on a published patent application for a real-time AI posture risk detection system using RULA and REBA ergonomic assessment.
-
-## Stack
-
-Python, TypeScript, FastAPI, Next.js, React, MongoDB, Docker, Jenkins, GitHub Actions, Azure Pipelines, SonarQube, Grafana, Prometheus, Linux.
-
-[LinkedIn](https://linkedin.com/in/aashish-a-shirahatti)
