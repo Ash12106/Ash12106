@@ -693,9 +693,9 @@ ${picture("about", "About, shown as a git log", "100%")}
 
 ${picture("stack", `Stack: ${config.stack.join(", ")}`, "100%")}
 
-${picture("stats", "GitHub stats", "49%")} ${picture("languages", "Languages by share of public code", "49%")}
+${picture("stats-real", "GitHub stats", "49%")} ${picture("languages-real", "Languages by share of public code", "49%")}
 
-${picture("streak", "Contribution graph and streaks", "100%")}
+${picture("streak-real", "Contribution graph and streaks", "100%")}
 
 ${picture("projects-heading", "Projects", "100%")}
 
@@ -721,8 +721,8 @@ function buildPreview() {
       `<img src="profile/cards/${name}-${themeName}.svg" style="width:${width}">`;
     return `<section class="${themeName}"><h2>${themeName}</h2><div class="readme">
 ${img("header", "100%")}${img("about", "100%")}${img("stack", "100%")}
-<div class="pair">${img("stats", "49%")}${img("languages", "49%")}</div>
-${img("streak", "100%")}${img("projects-heading", "100%")}
+<div class="pair">${img("stats-real", "49%")}${img("languages-real", "49%")}</div>
+${img("streak-real", "100%")}${img("projects-heading", "100%")}
 <div class="pair">${img("project-1", "49%")}${img("project-2", "49%")}</div>
 <div class="pair">${img("project-3", "49%")}${img("project-4", "49%")}</div>
 <div class="links">${img("link-1", "23%")}${img("link-2", "23%")}${img("link-3", "23%")}${img("link-4", "23%")}</div>
@@ -755,9 +755,9 @@ for (const themeName of ["light", "dark"]) {
   cards.set(`header-${themeName}`, await headerCard(themeName, luminance));
   cards.set(`about-${themeName}`, await aboutCard(themeName));
   cards.set(`stack-${themeName}`, await stackCard(themeName));
-  cards.set(`stats-${themeName}`, await statsCard(themeName, data));
-  cards.set(`languages-${themeName}`, await languagesCard(themeName, data));
-  cards.set(`streak-${themeName}`, await streakCard(themeName, data));
+  cards.set(`stats-real-${themeName}`, await statsCard(themeName, data));
+  cards.set(`languages-real-${themeName}`, await languagesCard(themeName, data));
+  cards.set(`streak-real-${themeName}`, await streakCard(themeName, data));
   cards.set(`projects-heading-${themeName}`, await projectsHeading(themeName));
   for (const [i, project] of config.projects.entries()) {
     cards.set(
