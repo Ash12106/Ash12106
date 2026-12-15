@@ -588,6 +588,46 @@ ${tags}</g>${motif}`;
   ]);
 }
 
+
+function certificationsHeading(themeName) {
+  const theme = THEMES[themeName];
+  const squares = Array.from({ length: 18 }, (_, i) =>
+    `<rect class="pop" x="${48 + i * 24}" y="82" width="17" height="17" rx="3" fill="${theme.squares[i % 5]}" style="animation-delay:${(i * 0.05).toFixed(2)}s"/>`,
+  ).join("");
+  return makeSvg(themeName, 1280, 124, `<text class="fade" x="48" y="58" font-size="34" font-weight="700">Certifications</text>${squares}`, ["Certifications"]);
+}
+
+function certificationCard(themeName, cert, index) {
+  const theme = THEMES[themeName];
+  const motif = Array.from({ length: 5 }, (_, i) =>
+    `<rect class="pop" x="${500 + i * 20}" y="164" width="14" height="14" rx="3" fill="${theme.squares[(index + i) % 5]}" style="animation-delay:${(i * 0.08).toFixed(2)}s"/>`,
+  ).join("");
+  const body = `<g class="fade" style="animation-delay:${(index * 0.15).toFixed(2)}s">
+<rect x="36" y="38" width="18" height="18" rx="4" fill="${theme.squares[3]}"/>
+<text x="70" y="62" font-size="21" font-weight="700">${esc(cert.name)}</text>
+<text x="70" y="102" font-size="21" class="sub">${esc(cert.detail)}</text>
+<text x="70" y="142" font-size="20">${esc(cert.valid)}</text>
+<text x="594" y="178" font-size="19" text-anchor="end" class="accent">Verify on Credly ↗</text></g>${motif}`;
+  return makeSvg(themeName, 630, 204, body, [cert.name, cert.detail, cert.valid, "Verify on Credly ↗"]);
+}
+
+function highlightsCard(themeName) {
+  const theme = THEMES[themeName];
+  let y = 104;
+  const rows = config.highlights.map((item, i) => {
+    const lines = wrapText(item, 88);
+    const row = `<g class="fade" style="animation-delay:${(0.15 + i * 0.18).toFixed(2)}s">
+<rect x="48" y="${y - 15}" width="16" height="16" rx="3" fill="${theme.squares[i % 5]}"/>
+${lines.map((line, j) => `<text x="84" y="${y + j * 29}" font-size="21">${esc(line)}</text>`).join("")}</g>`;
+    y += lines.length * 29 + 22;
+    return row;
+  }).join("");
+  const squares = Array.from({ length: 18 }, (_, i) =>
+    `<rect class="pop" x="${760 + i * 24}" y="34" width="17" height="17" rx="3" fill="${theme.squares[i % 5]}" style="animation-delay:${(i * 0.05).toFixed(2)}s"/>`,
+  ).join("");
+  return makeSvg(themeName, 1280, y + 18, `<text class="fade" x="48" y="58" font-size="34" font-weight="700">Highlights</text>${squares}${rows}`, ["Highlights", ...config.highlights]);
+}
+
 function linkCard(themeName, link) {
   const body = `<g class="flip">
 ${iconSvg(link.label, 58, 28, 40, themeName)}
@@ -631,6 +671,14 @@ function buildReadme() {
   const linkCards = config.links.map((link, i) =>
     linkedPicture(`link-${i + 1}`, link.label, "23%", link.url),
   );
+  const certificationCards = config.certifications.map((cert, i) =>
+    linkedPicture(
+      `certification-${i + 1}`,
+      `${cert.name}, ${cert.detail}, ${cert.valid}. Verify on Credly`,
+      "49%",
+      cert.url,
+    ),
+  );
   return `${picture("header", `${config.fullName}, ${config.role}, ${config.location}`, "100%")}
 
 ${picture("about", "About, shown as a git log", "100%")}
@@ -649,15 +697,13 @@ ${projectCards[2]} ${projectCards[3]}
 
 ${linkCards.join(" ")}
 
+${picture("certifications-heading", "Certifications", "100%")}
+
+${certificationCards[0]} ${certificationCards[1]}
+
+${picture("highlights", `Highlights: ${config.highlights.join(". ")}`, "100%")}
+
 ${picture("footer", "git push origin main. Everything up-to-date", "100%")}
-
-## Certifications
-
-${config.certifications.map((item) => `- ${item}`).join("\n")}
-
-## Highlights
-
-${config.highlights}
 `;
 }
 
@@ -672,7 +718,7 @@ ${img("streak", "100%")}${img("projects-heading", "100%")}
 <div class="pair">${img("project-1", "49%")}${img("project-2", "49%")}</div>
 <div class="pair">${img("project-3", "49%")}${img("project-4", "49%")}</div>
 <div class="links">${img("link-1", "23%")}${img("link-2", "23%")}${img("link-3", "23%")}${img("link-4", "23%")}</div>
-${img("footer", "100%")}
+${img("certifications-heading", "100%")}<div class="pair">${img("certification-1", "49%")}${img("certification-2", "49%")}</div>${img("highlights", "100%")}${img("footer", "100%")}
 </div></section>`;
   };
   return `<!doctype html>
@@ -714,6 +760,14 @@ for (const themeName of ["light", "dark"]) {
   for (const [i, link] of config.links.entries()) {
     cards.set(`link-${i + 1}-${themeName}`, await linkCard(themeName, link));
   }
+  cards.set(`certifications-heading-${themeName}`, await certificationsHeading(themeName));
+  for (const [i, cert] of config.certifications.entries()) {
+    cards.set(
+      `certification-${i + 1}-${themeName}`,
+      await certificationCard(themeName, cert, i),
+    );
+  }
+  cards.set(`highlights-${themeName}`, await highlightsCard(themeName));
   cards.set(`footer-${themeName}`, await footerCard(themeName));
 }
 
