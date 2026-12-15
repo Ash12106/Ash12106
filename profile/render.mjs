@@ -220,7 +220,14 @@ const PIXEL_FONT = {
 };
 
 async function photoGrid() {
-  const { data } = await sharp(path.join(root, config.photo))
+  let photoInput = path.join(root, config.photo);
+  try {
+    await readFile(photoInput);
+  } catch {
+    const encoded = await readFile(`${photoInput}.b64`, "utf8");
+    photoInput = Buffer.from(encoded.replace(/\s/g, ""), "base64");
+  }
+  const { data } = await sharp(photoInput)
     .extract({ left: 18, top: 0, width: 116, height: 116 })
     .normalize()
     .resize(40, 40)
