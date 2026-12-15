@@ -397,7 +397,7 @@ ${iconSvg(name, x + 46, y + 14, 48, themeName)}
 function statsCard(themeName, data) {
   const theme = THEMES[themeName];
   const stats = [
-    ["Commits", data.commitsPastYear],
+    ["Contributions", data.commitsPastYear],
     ["PRs", data.pullRequests],
     ["Issues", data.issues],
     ["Stars", data.stars],
@@ -426,9 +426,9 @@ function statsCard(themeName, data) {
 ${sampleLabel(theme, 476, 28, data)}
 <line x1="36" y1="${baseline + 4}" x2="594" y2="${baseline + 4}" stroke="${theme.border}" stroke-width="3"/>
 ${towers}
-<text x="36" y="348" font-size="14" class="sub">commits: past year · ${data.followers} followers</text>`;
+<text x="36" y="348" font-size="14" class="sub">contributions: past year · ${data.followers} followers</text>`;
   return makeSvg(themeName, 630, 366, body, [
-    "Stats Sample data commits: past year · followers",
+    "Stats Sample data contributions: past year · followers",
     ...stats.flatMap(([label, value]) => [label, String(value)]),
     String(data.followers),
   ]);
@@ -474,9 +474,9 @@ function languagesCard(themeName, data) {
     .join("");
   const body = `<text class="fade" x="36" y="52" font-size="27" font-weight="700">Languages</text>
 ${sampleLabel(theme, 476, 28, data)}${grid}${legend}
-<text x="36" y="356" font-size="14" class="sub">each square is 1% of public code</text>`;
+<text x="36" y="356" font-size="14" class="sub">primary language across public repositories</text>`;
   return makeSvg(themeName, 630, 366, body, [
-    "Languages Sample data each square is 1% of public code",
+    "Languages Sample data primary language across public repositories",
     ...shares.flatMap((lang) => [lang.name, `${lang.percent}%`]),
   ]);
 }
