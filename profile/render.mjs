@@ -659,7 +659,8 @@ ${bar}
 }
 
 function picture(name, alt, width) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg"><img alt="${esc(alt)}" src="profile/cards/${name}-light.svg" width="${width}"></picture>`;
+  const version = ["stats", "languages", "streak", "certifications-heading", "certification-1", "certification-2", "highlights"].includes(name) ? "?v=20261215-real" : "";
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg${version}"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg${version}"><img alt="${esc(alt)}" src="profile/cards/${name}-light.svg${version}" width="${width}"></picture>`;
 }
 
 function linkedPicture(name, alt, width, url) {
