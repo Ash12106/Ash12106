@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Aashish A. Shirahatti, AI &amp; ML student · Cybersecurity, SOC and AI research, Mysuru, India" src="profile/cards/header-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-clear-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-clear-light.svg"><img alt="Aashish A. Shirahatti, AI &amp; ML student · Cybersecurity, SOC and AI research, Mysuru, India" src="profile/cards/header-clear-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About, shown as a git log" src="profile/cards/about-light.svg" width="100%"></picture>
 

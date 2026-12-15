@@ -275,9 +275,9 @@ async function headerCard(themeName, luminance) {
       const baseShade = theme.squares[Math.floor(random() * 3)];
       const d = 0.25 + col * 0.035 + row * 0.02;
       if (lit) {
-        grid += `<rect x="${x}" y="${y}" width="16" height="16" rx="3" fill="${baseShade}"/><rect class="name-lit" x="${x}" y="${y}" width="16" height="16" rx="3" fill="${theme.squares[3]}" style="animation-delay:${d.toFixed(2)}s"/>`;
+        grid += `<rect x="${x}" y="${y}" width="16" height="16" rx="3" fill="${baseShade}"/><rect class="name-lit" x="${x}" y="${y}" width="16" height="16" rx="3" fill="${theme.squares[4]}" stroke="${theme.text}" stroke-width="1.2" style="animation-delay:${d.toFixed(2)}s"/>`;
       } else {
-        grid += `<rect class="pop" x="${x}" y="${y}" width="16" height="16" rx="3" fill="${baseShade}" opacity="0.55"${delay(col * 0.012)}/>`;
+        grid += `<rect class="pop" x="${x}" y="${y}" width="16" height="16" rx="3" fill="${baseShade}" opacity="0.16"${delay(col * 0.012)}/>`;
       }
     }
   }
@@ -687,7 +687,7 @@ function buildReadme() {
       cert.url,
     ),
   );
-  return `${picture("header", `${config.fullName}, ${config.role}, ${config.location}`, "100%")}
+  return `${picture("header-clear", `${config.fullName}, ${config.role}, ${config.location}`, "100%")}
 
 ${picture("about", "About, shown as a git log", "100%")}
 
@@ -720,7 +720,7 @@ function buildPreview() {
     const img = (name, width) =>
       `<img src="profile/cards/${name}-${themeName}.svg" style="width:${width}">`;
     return `<section class="${themeName}"><h2>${themeName}</h2><div class="readme">
-${img("header", "100%")}${img("about", "100%")}${img("stack", "100%")}
+${img("header-clear", "100%")}${img("about", "100%")}${img("stack", "100%")}
 <div class="pair">${img("stats-real", "49%")}${img("languages-real", "49%")}</div>
 ${img("streak-real", "100%")}${img("projects-heading", "100%")}
 <div class="pair">${img("project-1", "49%")}${img("project-2", "49%")}</div>
@@ -752,7 +752,7 @@ const data = await loadData();
 const luminance = await photoGrid();
 const cards = new Map();
 for (const themeName of ["light", "dark"]) {
-  cards.set(`header-${themeName}`, await headerCard(themeName, luminance));
+  cards.set(`header-clear-${themeName}`, await headerCard(themeName, luminance));
   cards.set(`about-${themeName}`, await aboutCard(themeName));
   cards.set(`stack-${themeName}`, await stackCard(themeName));
   cards.set(`stats-real-${themeName}`, await statsCard(themeName, data));
