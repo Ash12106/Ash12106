@@ -600,7 +600,7 @@ function certificationsHeading(themeName) {
 function certificationCard(themeName, cert, index) {
   const theme = THEMES[themeName];
   const motif = Array.from({ length: 5 }, (_, i) =>
-    `<rect class="pop" x="${500 + i * 20}" y="164" width="14" height="14" rx="3" fill="${theme.squares[(index + i) % 5]}" style="animation-delay:${(i * 0.08).toFixed(2)}s"/>`,
+    `<rect class="pop" x="${36 + i * 20}" y="164" width="14" height="14" rx="3" fill="${theme.squares[(index + i) % 5]}" style="animation-delay:${(i * 0.08).toFixed(2)}s"/>`,
   ).join("");
   const body = `<g class="fade" style="animation-delay:${(index * 0.15).toFixed(2)}s">
 <rect x="36" y="38" width="18" height="18" rx="4" fill="${theme.squares[3]}"/>
