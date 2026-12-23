@@ -65,52 +65,6 @@
   "location": "Mysuru, India",
   "name": "AASHISH",
   "photo": "profile/photo.jpg",
-  "projects": [
-    {
-      "description": "Support operations app with a full CI/CD setup behind it.",
-      "language": "TypeScript",
-      "name": "Render-desk",
-      "tags": [
-        "CI/CD",
-        "Docker",
-        "Monitoring"
-      ],
-      "url": "https://github.com/Ash12106/Render-desk"
-    },
-    {
-      "description": "Community platform rebuild in Next.js, FastAPI and MongoDB.",
-      "language": "TypeScript",
-      "name": "Ahoya",
-      "tags": [
-        "Next.js",
-        "FastAPI",
-        "MongoDB"
-      ],
-      "url": "https://github.com/Ash12106/ahoya-v1"
-    },
-    {
-      "description": "Smartphone-sensor structural health diagnostic tool.",
-      "language": "Android",
-      "name": "ThermoAudit",
-      "tags": [
-        "Sensors",
-        "Hackathon",
-        "Diagnostics"
-      ],
-      "url": "https://github.com/Ash12106/ThermoAudit"
-    },
-    {
-      "description": "ForgeNexus club website, built while president of the club.",
-      "language": "JavaScript",
-      "name": "FN_Website",
-      "tags": [
-        "Club",
-        "Live",
-        "Frontend"
-      ],
-      "url": "https://github.com/Ash12106/FN_Website"
-    }
-  ],
   "role": "AI & ML student \u00b7 Cybersecurity, SOC and AI research",
   "stack": [
     "Python",
@@ -130,5 +84,6 @@
     "Grafana",
     "Prometheus"
   ],
-  "username": "Ash12106"
+  "username": "Ash12106",
+  "_note": "Projects, stats, streak and languages are fetched live from GitHub (pinned repos). Certifications: Credly has no public badge API, so entries here are the fallback the fetcher labels config-fallback. Stack/about/highlights/links are editorial, no API exists."
 }

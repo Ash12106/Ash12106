@@ -141,6 +141,8 @@ function sampleData() {
     commitsPastYear: 412,
     totalContributions: calendar.reduce((sum, day) => sum + day.count, 0),
     calendar,
+    projects: config.projects || [],
+    certifications: config.certifications || [],
     languages: [
       { name: "TypeScript", size: 3800, color: "#3178c6" },
       { name: "Python", size: 2700, color: "#3572A5" },
@@ -153,6 +155,16 @@ function sampleData() {
 }
 
 async function loadData() {
+  if (process.env.PROFILE_REQUIRE_LIVE === "1") {
+    const data = JSON.parse(
+      await readFile(path.join(root, "profile/data/github.json"), "utf8"),
+    );
+    const ageMs = Date.now() - new Date(data.fetchedAt).getTime();
+    if (!data.fetchedAt || ageMs > 24 * 60 * 60 * 1000) {
+      throw new Error("Live GitHub data is missing or stale; refusing sample data.");
+    }
+    return { ...data, sample: false };
+  }
   try {
     const data = JSON.parse(
       await readFile(path.join(root, "profile/data/github.json"), "utf8"),
@@ -397,7 +409,7 @@ ${iconSvg(name, x + 46, y + 14, 48, themeName)}
 function statsCard(themeName, data) {
   const theme = THEMES[themeName];
   const stats = [
-    ["Contributions", data.commitsPastYear],
+    ["Contributions", data.totalContributions],
     ["PRs", data.pullRequests],
     ["Issues", data.issues],
     ["Stars", data.stars],
@@ -426,7 +438,7 @@ function statsCard(themeName, data) {
 ${sampleLabel(theme, 476, 28, data)}
 <line x1="36" y1="${baseline + 4}" x2="594" y2="${baseline + 4}" stroke="${theme.border}" stroke-width="3"/>
 ${towers}
-<text x="36" y="348" font-size="14" class="sub">contributions: past year · ${data.followers} followers</text>`;
+<text x="36" y="348" font-size="14" class="sub">contributions: past year · ${data.followers} followers${data.fetchedAt ? ` · updated ${formatDate(data.fetchedAt.slice(0, 10))}` : ""}</text>`;
   return makeSvg(themeName, 630, 366, body, [
     "Stats Sample data contributions: past year · followers",
     ...stats.flatMap(([label, value]) => [label, String(value)]),
@@ -474,9 +486,9 @@ function languagesCard(themeName, data) {
     .join("");
   const body = `<text class="fade" x="36" y="52" font-size="27" font-weight="700">Languages</text>
 ${sampleLabel(theme, 476, 28, data)}${grid}${legend}
-<text x="36" y="356" font-size="14" class="sub">primary language across public repositories</text>`;
+<text x="36" y="356" font-size="14" class="sub">by bytes across public repositories</text>`;
   return makeSvg(themeName, 630, 366, body, [
-    "Languages Sample data primary language across public repositories",
+    "Languages Sample data by bytes across public repositories",
     ...shares.flatMap((lang) => [lang.name, `${lang.percent}%`]),
   ]);
 }
@@ -561,18 +573,26 @@ function wrapText(text, maxChars) {
 
 function projectCard(themeName, project, index) {
   const theme = THEMES[themeName];
-  const description = wrapText(project.description, 44)
+  const descriptionText =
+    project.description ||
+    `Pinned on GitHub${project.pushedAt ? ` · updated ${formatDate(project.pushedAt.slice(0, 10))}` : ""}`;
+  const description = wrapText(descriptionText, 44)
     .map(
       (line, i) =>
         `<text x="36" y="${100 + i * 27}" font-size="20" class="sub">${esc(line)}</text>`,
     )
     .join("");
   let tagX = 36;
-  const tags = project.tags
-    .map((tag) => {
+  const tags = (project.tags || [])
+    .filter((tag) => {
+      const fits = tagX + tag.length * 11 + 26 <= 594;
+      if (fits) tagX += tag.length * 11 + 38;
+      return fits;
+    })
+    .map((tag, i, shown) => {
+      tagX = 36 + shown.slice(0, i).reduce((sum, t) => sum + t.length * 11 + 38, 0);
       const width = tag.length * 11 + 26;
       const pill = `<g><rect x="${tagX}" y="168" width="${width}" height="30" rx="15" fill="none" stroke="${theme.squares[2]}"/><text x="${tagX + width / 2}" y="189" font-size="15" text-anchor="middle">${esc(tag)}</text></g>`;
-      tagX += width + 12;
       return pill;
     })
     .join("");
@@ -583,14 +603,14 @@ function projectCard(themeName, project, index) {
 <text x="36" y="62" font-size="30" font-weight="700">${esc(project.name)}</text>
 <text x="594" y="62" font-size="28" text-anchor="end" class="accent">↗</text>
 ${description}
-<circle cx="44" cy="146" r="7" fill="${theme.squares[3]}"/>
+<circle cx="44" cy="146" r="7" fill="${project.languageColor || theme.squares[3]}"/>
 <text x="62" y="153" font-size="17">${esc(project.language)}</text>
 ${tags}</g>${motif}`;
   return makeSvg(themeName, 630, 216, body, [
     project.name,
-    project.description,
+    descriptionText,
     project.language,
-    ...project.tags,
+    ...(project.tags || []),
     "↗",
   ]);
 }
@@ -658,8 +678,15 @@ ${bar}
   ]);
 }
 
+let dataVersion = "";
 function picture(name, alt, width) {
-  const version = ["stats", "languages", "streak", "certifications-heading", "certification-1", "certification-2", "highlights"].includes(name) ? "?v=20261215-real" : "";
+  const dynamic =
+    name.startsWith("stats-") ||
+    name.startsWith("languages-") ||
+    name.startsWith("streak-") ||
+    name.startsWith("project-") ||
+    name.startsWith("certification-");
+  const version = dynamic && dataVersion ? `?v=${dataVersion}` : "";
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg${version}"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg${version}"><img alt="${esc(alt)}" src="profile/cards/${name}-light.svg${version}" width="${width}"></picture>`;
 }
 
@@ -667,8 +694,16 @@ function linkedPicture(name, alt, width, url) {
   return `<a href="${esc(url)}">${picture(name, alt, width)}</a>`;
 }
 
+function pairRows(cards) {
+  const rows = [];
+  for (let i = 0; i < cards.length; i += 2) {
+    rows.push(cards.slice(i, i + 2).join(" "));
+  }
+  return rows.join("\n\n");
+}
+
 function buildReadme() {
-  const projectCards = config.projects.map((project, i) =>
+  const projectCards = (data.projects || []).map((project, i) =>
     linkedPicture(
       `project-${i + 1}`,
       `${project.name}: ${project.description}`,
@@ -679,7 +714,7 @@ function buildReadme() {
   const linkCards = config.links.map((link, i) =>
     linkedPicture(`link-${i + 1}`, link.label, "23%", link.url),
   );
-  const certificationCards = config.certifications.map((cert, i) =>
+  const certificationCards = (data.certifications || []).map((cert, i) =>
     linkedPicture(
       `certification-${i + 1}`,
       `${cert.name}, ${cert.detail}, ${cert.valid}. Verify on Credly`,
@@ -699,15 +734,13 @@ ${picture("streak-real", "Contribution graph and streaks", "100%")}
 
 ${picture("projects-heading", "Projects", "100%")}
 
-${projectCards[0]} ${projectCards[1]}
-
-${projectCards[2]} ${projectCards[3]}
+${pairRows(projectCards)}
 
 ${linkCards.join(" ")}
 
 ${picture("certifications-heading", "Certifications", "100%")}
 
-${certificationCards[0]} ${certificationCards[1]}
+${pairRows(certificationCards)}
 
 ${picture("highlights", `Highlights: ${config.highlights.join(". ")}`, "100%")}
 
@@ -723,10 +756,9 @@ function buildPreview() {
 ${img("header-clear", "100%")}${img("about", "100%")}${img("stack", "100%")}
 <div class="pair">${img("stats-real", "49%")}${img("languages-real", "49%")}</div>
 ${img("streak-real", "100%")}${img("projects-heading", "100%")}
-<div class="pair">${img("project-1", "49%")}${img("project-2", "49%")}</div>
-<div class="pair">${img("project-3", "49%")}${img("project-4", "49%")}</div>
+${(data.projects || []).map((_, i) => img(`project-${i + 1}`, "49%")).join("")}
 <div class="links">${img("link-1", "23%")}${img("link-2", "23%")}${img("link-3", "23%")}${img("link-4", "23%")}</div>
-${img("certifications-heading", "100%")}<div class="pair">${img("certification-1", "49%")}${img("certification-2", "49%")}</div>${img("highlights", "100%")}${img("footer", "100%")}
+${img("certifications-heading", "100%")}${(data.certifications || []).map((_, i) => img(`certification-${i + 1}`, "49%")).join("")}${img("highlights", "100%")}${img("footer", "100%")}
 </div></section>`;
   };
   return `<!doctype html>
@@ -749,6 +781,15 @@ ${section("dark")}
 }
 
 const data = await loadData();
+{
+  const { fetchedAt, ...versioned } = data;
+  let hash = 0;
+  const text = JSON.stringify(versioned);
+  for (let i = 0; i < text.length; i++) {
+    hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  }
+  dataVersion = hash.toString(36);
+}
 const luminance = await photoGrid();
 const cards = new Map();
 for (const themeName of ["light", "dark"]) {
@@ -759,7 +800,7 @@ for (const themeName of ["light", "dark"]) {
   cards.set(`languages-real-${themeName}`, await languagesCard(themeName, data));
   cards.set(`streak-real-${themeName}`, await streakCard(themeName, data));
   cards.set(`projects-heading-${themeName}`, await projectsHeading(themeName));
-  for (const [i, project] of config.projects.entries()) {
+  for (const [i, project] of (data.projects || []).entries()) {
     cards.set(
       `project-${i + 1}-${themeName}`,
       await projectCard(themeName, project, i),
@@ -769,7 +810,7 @@ for (const themeName of ["light", "dark"]) {
     cards.set(`link-${i + 1}-${themeName}`, await linkCard(themeName, link));
   }
   cards.set(`certifications-heading-${themeName}`, await certificationsHeading(themeName));
-  for (const [i, cert] of config.certifications.entries()) {
+  for (const [i, cert] of (data.certifications || []).entries()) {
     cards.set(
       `certification-${i + 1}-${themeName}`,
       await certificationCard(themeName, cert, i),
