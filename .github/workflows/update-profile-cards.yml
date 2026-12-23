@@ -1,0 +1,63 @@
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-profile-cards.yml"
+      - "profile/**"
+      - "package.json"
+      - "package-lock.json"
+  pull_request:
+    paths:
+      - ".github/workflows/update-profile-cards.yml"
+      - "profile/**"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-cards
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch live GitHub data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_REQUIRE_LIVE: "1"
+        run: npm run fetch
+      - name: Render cards
+        env:
+          PROFILE_REQUIRE_LIVE: "1"
+        run: npm run render
+      - name: Show fetched values
+        run: |
+          node -e "const d=require('./profile/data/github.json'); console.log(d.fetchedAt, d.totalContributions+' contributions', d.repos+' repos', d.pullRequests+' PRs', (d.projects||[]).map(p=>p.name).join(','))"
+          grep -o '[0-9]* days' profile/cards/streak-real-dark.svg | head -2
+      - name: Commit updated cards
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md profile/cards
+          if git diff --cached --quiet; then
+            echo "Cards unchanged, nothing to commit."
+            exit 0
+          fi
+          git add -f profile/data/github.json
+          git commit -m "Update profile cards from live GitHub data"
+          git push
