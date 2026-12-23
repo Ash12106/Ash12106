@@ -1,21 +1,21 @@
 {
-  "fetchedAt": "2026-12-23T17:30:26.706511Z",
+  "fetchedAt": "2026-12-23T17:32:36.166Z",
   "username": "Ash12106",
   "profile": {
     "name": "Aashish.A.S",
     "location": "Mysuru",
-    "bio": null,
+    "bio": "",
     "websiteUrl": null,
     "twitterUsername": null
   },
   "followers": 0,
-  "following": 10,
-  "repos": 18,
+  "following": 6,
+  "repos": 12,
   "stars": 0,
   "pullRequests": 29,
   "issues": 0,
-  "commitsPastYear": null,
-  "totalContributions": 192,
+  "commitsPastYear": 147,
+  "totalContributions": 193,
   "calendar": [
     {
       "date": "2025-12-21",
@@ -1455,7 +1455,7 @@
     },
     {
       "date": "2026-12-15",
-      "count": 6
+      "count": 12
     },
     {
       "date": "2026-12-16",
@@ -1479,42 +1479,117 @@
     },
     {
       "date": "2026-12-21",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-22",
-      "count": 1
+      "count": 5
     },
     {
       "date": "2026-12-23",
-      "count": 1
+      "count": 103
     }
   ],
   "languages": [
     {
-      "name": "JavaScript",
-      "size": 4,
-      "color": "#f1e05a"
-    },
-    {
-      "name": "TypeScript",
-      "size": 3,
-      "color": "#3178c6"
-    },
-    {
-      "name": "Python",
-      "size": 2,
-      "color": "#3572A5"
-    },
-    {
       "name": "C",
-      "size": 1,
-      "color": "#555555"
+      "color": "#555555",
+      "size": 9275657
     },
     {
       "name": "Dart",
-      "size": 1,
-      "color": "#00B4AB"
+      "color": "#00B4AB",
+      "size": 1741077
+    },
+    {
+      "name": "Java",
+      "color": "#b07219",
+      "size": 1557806
+    },
+    {
+      "name": "Makefile",
+      "color": "#427819",
+      "size": 1538750
+    },
+    {
+      "name": "TypeScript",
+      "color": "#3178c6",
+      "size": 876620
+    },
+    {
+      "name": "Shell",
+      "color": "#89e051",
+      "size": 398503
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "size": 362106
+    },
+    {
+      "name": "TeX",
+      "color": "#3D6117",
+      "size": 323102
+    },
+    {
+      "name": "Python",
+      "color": "#3572A5",
+      "size": 309098
+    },
+    {
+      "name": "OCaml",
+      "color": "#ef7a08",
+      "size": 254785
+    },
+    {
+      "name": "Kotlin",
+      "color": "#A97BFF",
+      "size": 135564
+    },
+    {
+      "name": "CSS",
+      "color": "#663399",
+      "size": 109203
+    },
+    {
+      "name": "HTML",
+      "color": "#e34c26",
+      "size": 90713
+    },
+    {
+      "name": "M4",
+      "color": null,
+      "size": 59678
+    },
+    {
+      "name": "Fortran",
+      "color": "#4d41b1",
+      "size": 58036
+    },
+    {
+      "name": "Jupyter Notebook",
+      "color": "#DA5B0B",
+      "size": 6536
+    },
+    {
+      "name": "Dockerfile",
+      "color": "#384d54",
+      "size": 3129
+    },
+    {
+      "name": "Ruby",
+      "color": "#701516",
+      "size": 1664
+    },
+    {
+      "name": "Swift",
+      "color": "#F05138",
+      "size": 1664
+    },
+    {
+      "name": "Objective-C",
+      "color": "#438eff",
+      "size": 38
     }
   ],
   "projects": [
@@ -1527,7 +1602,7 @@
       "tags": [],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-12T09:24:26Z"
+      "pushedAt": "2026-12-21T21:17:12Z"
     },
     {
       "name": "FN_Website",
@@ -1538,7 +1613,7 @@
       "tags": [],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-03-23T19:13:38Z"
+      "pushedAt": "2026-12-12T09:04:35Z"
     },
     {
       "name": "Render-desk",
@@ -1549,7 +1624,7 @@
       "tags": [],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-09-12T12:12:49Z"
+      "pushedAt": "2026-12-09T18:31:25Z"
     },
     {
       "name": "Thermoaudit",
@@ -1560,7 +1635,7 @@
       "tags": [],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-15T16:40:26Z"
+      "pushedAt": "2026-12-15T16:40:37Z"
     }
   ],
   "certifications": [
@@ -1578,6 +1653,5 @@
       "url": "https://www.credly.com/badges/f26a249c-d107-4bf3-8ae2-5104ad1853df",
       "source": "config-fallback"
     }
-  ],
-  "sourceNote": "Headline totals verified live 23 Dec 2026 via GitHub profile/contributions and connector; Dec 16-23 calendar cells are minimum 1/day from verified 12-day streak pending Actions GraphQL fetch for exact daily counts and language bytes."
+  ]
 }
