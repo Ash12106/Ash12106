@@ -684,8 +684,8 @@ function picture(name, alt, width) {
     name.startsWith("stats-") ||
     name.startsWith("languages-") ||
     name.startsWith("streak-") ||
-    name.startsWith("project-") ||
-    name.startsWith("certification-");
+    name.startsWith("project-live-") ||
+    name.startsWith("certification-live-");
   const version = dynamic && dataVersion ? `?v=${dataVersion}` : "";
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg${version}"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg${version}"><img alt="${esc(alt)}" src="profile/cards/${name}-light.svg${version}" width="${width}"></picture>`;
 }
@@ -705,7 +705,7 @@ function pairRows(cards) {
 function buildReadme() {
   const projectCards = (data.projects || []).map((project, i) =>
     linkedPicture(
-      `project-${i + 1}`,
+      `project-live-${i + 1}`,
       `${project.name}: ${project.description}`,
       "49%",
       project.url,
@@ -716,7 +716,7 @@ function buildReadme() {
   );
   const certificationCards = (data.certifications || []).map((cert, i) =>
     linkedPicture(
-      `certification-${i + 1}`,
+      `certification-live-${i + 1}`,
       `${cert.name}, ${cert.detail}, ${cert.valid}. Verify on Credly`,
       "49%",
       cert.url,
@@ -728,9 +728,9 @@ ${picture("about", "About, shown as a git log", "100%")}
 
 ${picture("stack", `Stack: ${config.stack.join(", ")}`, "100%")}
 
-${picture("stats-real", "GitHub stats", "49%")} ${picture("languages-real", "Languages by share of public code", "49%")}
+${picture("stats-live", "GitHub stats", "49%")} ${picture("languages-live", "Languages by share of public code", "49%")}
 
-${picture("streak-real", "Contribution graph and streaks", "100%")}
+${picture("streak-live", "Contribution graph and streaks", "100%")}
 
 ${picture("projects-heading", "Projects", "100%")}
 
@@ -754,11 +754,11 @@ function buildPreview() {
       `<img src="profile/cards/${name}-${themeName}.svg" style="width:${width}">`;
     return `<section class="${themeName}"><h2>${themeName}</h2><div class="readme">
 ${img("header-clear", "100%")}${img("about", "100%")}${img("stack", "100%")}
-<div class="pair">${img("stats-real", "49%")}${img("languages-real", "49%")}</div>
-${img("streak-real", "100%")}${img("projects-heading", "100%")}
-${(data.projects || []).map((_, i) => img(`project-${i + 1}`, "49%")).join("")}
+<div class="pair">${img("stats-live", "49%")}${img("languages-live", "49%")}</div>
+${img("streak-live", "100%")}${img("projects-heading", "100%")}
+${(data.projects || []).map((_, i) => img(`project-live-${i + 1}`, "49%")).join("")}
 <div class="links">${img("link-1", "23%")}${img("link-2", "23%")}${img("link-3", "23%")}${img("link-4", "23%")}</div>
-${img("certifications-heading", "100%")}${(data.certifications || []).map((_, i) => img(`certification-${i + 1}`, "49%")).join("")}${img("highlights", "100%")}${img("footer", "100%")}
+${img("certifications-heading", "100%")}${(data.certifications || []).map((_, i) => img(`certification-live-${i + 1}`, "49%")).join("")}${img("highlights", "100%")}${img("footer", "100%")}
 </div></section>`;
   };
   return `<!doctype html>
@@ -796,13 +796,13 @@ for (const themeName of ["light", "dark"]) {
   cards.set(`header-clear-${themeName}`, await headerCard(themeName, luminance));
   cards.set(`about-${themeName}`, await aboutCard(themeName));
   cards.set(`stack-${themeName}`, await stackCard(themeName));
-  cards.set(`stats-real-${themeName}`, await statsCard(themeName, data));
-  cards.set(`languages-real-${themeName}`, await languagesCard(themeName, data));
-  cards.set(`streak-real-${themeName}`, await streakCard(themeName, data));
+  cards.set(`stats-live-${themeName}`, await statsCard(themeName, data));
+  cards.set(`languages-live-${themeName}`, await languagesCard(themeName, data));
+  cards.set(`streak-live-${themeName}`, await streakCard(themeName, data));
   cards.set(`projects-heading-${themeName}`, await projectsHeading(themeName));
   for (const [i, project] of (data.projects || []).entries()) {
     cards.set(
-      `project-${i + 1}-${themeName}`,
+      `project-live-${i + 1}-${themeName}`,
       await projectCard(themeName, project, i),
     );
   }
@@ -812,7 +812,7 @@ for (const themeName of ["light", "dark"]) {
   cards.set(`certifications-heading-${themeName}`, await certificationsHeading(themeName));
   for (const [i, cert] of (data.certifications || []).entries()) {
     cards.set(
-      `certification-${i + 1}-${themeName}`,
+      `certification-live-${i + 1}-${themeName}`,
       await certificationCard(themeName, cert, i),
     );
   }
