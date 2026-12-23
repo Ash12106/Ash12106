@@ -47,17 +47,31 @@ jobs:
       - name: Show fetched values
         run: |
           node -e "const d=require('./profile/data/github.json'); console.log(d.fetchedAt, d.totalContributions+' contributions', d.repos+' repos', d.pullRequests+' PRs', (d.projects||[]).map(p=>p.name).join(','))"
-          grep -o '[0-9]* days' profile/cards/streak-real-dark.svg | head -2
+          grep -o '[0-9]* days' profile/cards/streak-live-dark.svg | head -2
       - name: Commit updated cards
         if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_REQUIRE_LIVE: "1"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md profile/cards
-          if git diff --cached --quiet; then
-            echo "Cards unchanged, nothing to commit."
-            exit 0
-          fi
-          git add -f profile/data/github.json
-          git commit -m "Update profile cards from live GitHub data"
-          git push
+          for attempt in 1 2 3; do
+            git add README.md profile/cards
+            git add -f profile/data/github.json
+            if git diff --cached --quiet; then
+              echo "Cards unchanged, nothing to commit."
+              exit 0
+            fi
+            git commit -m "Update profile cards from live GitHub data"
+            if git push; then
+              exit 0
+            fi
+            echo "Push rejected, main moved. Regenerating on latest main (attempt $attempt)."
+            git fetch origin main
+            git reset --hard origin/main
+            npm run fetch
+            npm run render
+          done
+          echo "Could not push updated cards after 3 attempts."
+          exit 1
