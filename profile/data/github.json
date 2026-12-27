@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T21:57:19.540Z",
+  "fetchedAt": "2026-12-27T05:53:58.485Z",
   "username": "Ash12106",
   "profile": {
     "name": "Aashish.A.S",
@@ -17,34 +17,6 @@
   "commitsPastYear": 188,
   "totalContributions": 249,
   "calendar": [
-    {
-      "date": "2025-12-21",
-      "count": 0
-    },
-    {
-      "date": "2025-12-22",
-      "count": 0
-    },
-    {
-      "date": "2025-12-23",
-      "count": 0
-    },
-    {
-      "date": "2025-12-24",
-      "count": 0
-    },
-    {
-      "date": "2025-12-25",
-      "count": 0
-    },
-    {
-      "date": "2025-12-26",
-      "count": 0
-    },
-    {
-      "date": "2025-12-27",
-      "count": 0
-    },
     {
       "date": "2025-12-28",
       "count": 0
@@ -1500,6 +1472,10 @@
     {
       "date": "2026-12-26",
       "count": 4
+    },
+    {
+      "date": "2026-12-27",
+      "count": 0
     }
   ],
   "languages": [
