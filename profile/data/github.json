@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T13:28:54.299Z",
+  "fetchedAt": "2026-12-27T22:23:51.984Z",
   "username": "Ash12106",
   "profile": {
     "name": "Aashish.A.S",
@@ -10,12 +10,12 @@
   },
   "followers": 0,
   "following": 8,
-  "repos": 13,
+  "repos": 14,
   "stars": 3,
-  "pullRequests": 32,
+  "pullRequests": 67,
   "issues": 8,
-  "commitsPastYear": 191,
-  "totalContributions": 252,
+  "commitsPastYear": 248,
+  "totalContributions": 329,
   "calendar": [
     {
       "date": "2025-12-28",
@@ -1475,7 +1475,7 @@
     },
     {
       "date": "2026-12-27",
-      "count": 3
+      "count": 80
     }
   ],
   "languages": [
@@ -1502,22 +1502,22 @@
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "size": 903804
+      "size": 1036795
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "size": 559566
+      "size": 563964
+    },
+    {
+      "name": "Python",
+      "color": "#3572A5",
+      "size": 483449
     },
     {
       "name": "Shell",
       "color": "#89e051",
       "size": 398503
-    },
-    {
-      "name": "Python",
-      "color": "#3572A5",
-      "size": 348021
     },
     {
       "name": "TeX",
@@ -1537,7 +1537,7 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "size": 111807
+      "size": 113643
     },
     {
       "name": "HTML",
@@ -1562,7 +1562,7 @@
     {
       "name": "Dockerfile",
       "color": "#384d54",
-      "size": 3490
+      "size": 3694
     },
     {
       "name": "Ruby",
@@ -1601,7 +1601,7 @@
       "tags": [],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-27T13:26:24Z"
+      "pushedAt": "2026-12-27T20:55:32Z"
     },
     {
       "name": "FN_Website",
